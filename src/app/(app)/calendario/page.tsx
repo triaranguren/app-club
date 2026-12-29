@@ -58,7 +58,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                 key={o.id}
                 href={link({ p: o.id })}
                 aria-current={quien === o.id ? "true" : undefined}
-                className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold ${quien === o.id ? "bg-white text-navy" : "bg-white/12 text-white"}`}
+                className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold ${quien === o.id ? "bg-white text-navy" : "bg-navy/25 text-white"}`}
               >
                 {o.label}
               </Link>
@@ -66,7 +66,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
           </div>
         ) : null}
         <div className="mt-4 flex items-center gap-1.5">
-          <Link href={link({ semana: addDays(semana, -7), dia: null })} aria-label="Semana anterior" className="flex size-11 flex-none items-center justify-center rounded-xl bg-white/8 text-white">
+          <Link href={link({ semana: addDays(semana, -7), dia: null })} aria-label="Semana anterior" className="flex size-11 flex-none items-center justify-center rounded-xl bg-navy/25 text-white">
             <ChevronLeft />
           </Link>
           <div className="grid flex-1 grid-cols-7 gap-1">
@@ -81,16 +81,16 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                   href={link({ dia: sel ? null : d })}
                   aria-label={`${dayLong(d + "T12:00:00Z")}: ${has.length} entrenos`}
                   aria-current={sel ? "date" : undefined}
-                  className={`flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl ${sel ? "bg-white text-navy" : isToday ? "bg-white/20 text-white" : "bg-white/8 text-white"}`}
+                  className={`flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl ${sel ? "bg-white text-navy" : isToday ? "bg-navy/60 text-white" : "bg-navy/25 text-white"}`}
                 >
                   <span className={`text-xs font-bold ${sel ? "text-muted" : "text-sky"}`}>{DOW[i]}</span>
                   <span className="font-display text-[22px] font-bold leading-none">{Number(d.slice(8))}</span>
-                  <span className={`size-1.5 rounded-full ${has.length ? (cancel ? "bg-[#E5484D]" : sel ? "bg-blue" : "bg-sky") : "bg-transparent"}`} />
+                  <span className={`size-1.5 rounded-full ${has.length ? (cancel ? "bg-accent ring-2 ring-white" : sel ? "bg-blue" : "bg-sky") : "bg-transparent"}`} />
                 </Link>
               );
             })}
           </div>
-          <Link href={link({ semana: addDays(semana, 7), dia: null })} aria-label="Semana siguiente" className="flex size-11 flex-none items-center justify-center rounded-xl bg-white/8 text-white">
+          <Link href={link({ semana: addDays(semana, 7), dia: null })} aria-label="Semana siguiente" className="flex size-11 flex-none items-center justify-center rounded-xl bg-navy/25 text-white">
             <ChevronRight />
           </Link>
         </div>
@@ -110,7 +110,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
               {eventsByDay(d).map((e) => (
                 <Link key={e.id} href="/eventos" className="card flex items-center justify-between gap-3 border-l-0 px-4 py-3">
                   <span className="text-[15px] font-bold">{e.title}</span>
-                  <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white">
                     {e.kind === "carrera" ? "Carrera" : e.kind === "quedada" ? "Quedada" : "Club"}
                   </span>
                 </Link>

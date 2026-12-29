@@ -68,7 +68,7 @@ export default async function HoyPage() {
             {notices.map((n) => (
               <article key={n.id} className="card px-4 py-3">
                 <p className="text-[15px] font-bold">{n.title}</p>
-                <p className="whitespace-pre-line text-sm text-[#3B4560]">{n.body}</p>
+                <p className="whitespace-pre-line text-sm text-[#3A4A61]">{n.body}</p>
               </article>
             ))}
           </section>
@@ -96,7 +96,7 @@ export default async function HoyPage() {
           {events?.length ? (
             events.map((e) => (
               <Link key={e.id} href="/eventos" className="card flex items-center gap-3 p-3">
-                <div className="flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-[10px] bg-navy text-white">
+                <div className="flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-[10px] border-b-4 border-accent bg-brand text-white">
                   <span className="text-[11px] font-bold tracking-wider text-sky">{monthShort(e.starts_at)}</span>
                   <span className="font-display text-2xl font-bold leading-none">{dayNum(e.starts_at)}</span>
                 </div>

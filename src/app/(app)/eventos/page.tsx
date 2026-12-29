@@ -19,7 +19,7 @@ type EventRow = {
 };
 
 const LEVEL: Record<string, { label: string; cls: string }> = {
-  club: { label: "Organiza el club", cls: "bg-navy text-white" },
+  club: { label: "Organiza el club", cls: "bg-brand text-white" },
   navarra: { label: "Navarra", cls: "bg-blue-light text-blue-dark" },
   espana: { label: "España", cls: "bg-red-light text-red-dark" },
   escuela: { label: "Escuela", cls: "bg-orange-light text-orange-dark" },
@@ -61,7 +61,7 @@ export default async function EventosPage({ searchParams }: PageProps<"/eventos"
               key={t.id}
               href={t.id === "todos" ? "/eventos" : `/eventos?tipo=${t.id}`}
               aria-current={tipo === t.id ? "true" : undefined}
-              className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold ${tipo === t.id ? "bg-white text-navy" : "bg-white/12 text-white"}`}
+              className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold ${tipo === t.id ? "bg-white text-navy" : "bg-navy/25 text-white"}`}
             >
               {t.label}
             </a>
@@ -84,7 +84,7 @@ export default async function EventosPage({ searchParams }: PageProps<"/eventos"
             return (
               <article key={e.id} className="card flex flex-col gap-3 p-3.5">
                 <div className="flex items-start gap-3">
-                  <div className={`flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-[10px] ${e.level === "club" ? "bg-navy text-white" : "bg-blue-light text-navy"}`}>
+                  <div className={`flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-[10px] ${e.level === "club" ? "border-b-4 border-accent bg-brand text-white" : "bg-blue-light text-navy"}`}>
                     <span className={`text-[11px] font-bold tracking-wider ${e.level === "club" ? "text-sky" : "text-blue-dark"}`}>{monthShort(e.starts_at)}</span>
                     <span className="font-display text-2xl font-bold leading-none">{dayNum(e.starts_at)}</span>
                   </div>
@@ -96,12 +96,12 @@ export default async function EventosPage({ searchParams }: PageProps<"/eventos"
                     </p>
                     <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-bold">
                       {lv ? <span className={`rounded-full px-2 py-0.5 ${lv.cls}`}>{lv.label}</span> : null}
-                      {e.kind !== "evento" ? <span className="text-[#3B4560]">{all.length} del club van</span> : null}
+                      {e.kind !== "evento" ? <span className="text-[#3A4A61]">{all.length} del club van</span> : null}
                       {e.kind === "evento" && !open ? <span className="text-red">Inscripción cerrada</span> : null}
                     </p>
                   </div>
                 </div>
-                {e.description ? <p className="whitespace-pre-line text-sm text-[#3B4560]">{e.description}</p> : null}
+                {e.description ? <p className="whitespace-pre-line text-sm text-[#3A4A61]">{e.description}</p> : null}
                 {open && candidates.length ? (
                   <div className="flex flex-wrap gap-2">
                     {candidates.map((p) => {

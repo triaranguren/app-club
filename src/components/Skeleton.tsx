@@ -2,7 +2,7 @@
 export function PageSkeleton({ title, cards = 3 }: { title: string; cards?: number }) {
   return (
     <>
-      <header className="bg-navy px-5 pb-5 pt-[max(1.4rem,env(safe-area-inset-top))] text-white">
+      <header className="border-b-4 border-accent bg-brand px-5 pb-5 pt-[max(1.4rem,env(safe-area-inset-top))] text-white">
         <div className="mx-auto max-w-md">
           <h1 className="font-display text-[34px] font-bold leading-none">{title}</h1>
           <div className="skeleton-dark mt-2.5 h-4 w-44 rounded-md" />

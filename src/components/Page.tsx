@@ -4,7 +4,7 @@ export function PageHeader({
   title, subtitle, kicker, action, children,
 }: { title: string; subtitle?: string; kicker?: boolean; action?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <header className="bg-navy px-5 pb-5 pt-[max(1.4rem,env(safe-area-inset-top))] text-white">
+    <header className="border-b-4 border-accent bg-brand px-5 pb-5 pt-[max(1.4rem,env(safe-area-inset-top))] text-white">
       <div className="mx-auto max-w-md">
         {kicker ? (
           <div className="mb-3 flex items-center gap-2.5">

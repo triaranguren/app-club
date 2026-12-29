@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14204A",
+  themeColor: "#0064C3",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}>
       <body className="min-h-full">
         {/* Franja fija bajo la hora y la batería: el iPhone toma su color de aquí */}
-        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] bg-navy" />
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] bg-brand" />
         {children}
       </body>
     </html>
