@@ -1,8 +1,8 @@
 import { Notice } from "@/components/Brand";
 import { PageBody, PageHeader } from "@/components/Page";
+import { RegisterToggle } from "@/components/RegisterToggle";
 import { getContext, personLabel } from "@/lib/club";
 import { dayLong, dayNum, monthShort, timeOf, nowMs } from "@/lib/dates";
-import { toggleRegistration } from "../actions";
 
 export const metadata = { title: "Eventos" };
 
@@ -107,20 +107,14 @@ export default async function EventosPage({ searchParams }: PageProps<"/eventos"
                     {candidates.map((p) => {
                       const on = mine.has(p.id);
                       return (
-                        <form key={p.id} action={toggleRegistration}>
-                          <input type="hidden" name="event_id" value={e.id} />
-                          <input type="hidden" name="person_id" value={p.id} />
-                          <input type="hidden" name="on" value={on ? "0" : "1"} />
-                          <button
-                            type="submit"
-                            aria-pressed={on}
-                            className={`btn min-h-11 px-3.5 text-[15px] ${on ? "btn-primary" : "btn-outline"}`}
-                          >
-                            {on ? "✓ " : ""}
-                            {personLabel(p, userId)}
-                            {e.kind === "evento" ? (on ? " inscrito" : "") : on ? " va" : ""}
-                          </button>
-                        </form>
+                        <RegisterToggle
+                          key={p.id}
+                          eventId={e.id}
+                          personId={p.id}
+                          on={on}
+                          label={personLabel(p, userId)}
+                          onText={e.kind === "evento" ? " inscrito" : " va"}
+                        />
                       );
                     })}
                   </div>

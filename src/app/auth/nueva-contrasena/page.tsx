@@ -1,5 +1,6 @@
 import { AuthShell, Notice } from "@/components/Brand";
 import { updatePassword } from "../../(auth)/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Nueva contraseña" };
 
@@ -17,7 +18,7 @@ export default async function NuevaContrasenaPage({ searchParams }: PageProps<"/
           Repítela
           <input className="input" type="password" name="password2" autoComplete="new-password" minLength={8} required />
         </label>
-        <button className="btn btn-primary" type="submit">Guardar</button>
+        <SubmitButton className="btn btn-primary">Guardar</SubmitButton>
       </form>
     </AuthShell>
   );

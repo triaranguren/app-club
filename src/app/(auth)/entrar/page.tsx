@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AuthShell, Notice } from "@/components/Brand";
 import { signIn } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Entrar" };
 
@@ -19,7 +20,7 @@ export default async function EntrarPage({ searchParams }: PageProps<"/entrar">)
           Contraseña
           <input className="input" type="password" name="password" autoComplete="current-password" required />
         </label>
-        <button className="btn btn-primary mt-1" type="submit">Entrar</button>
+        <SubmitButton className="btn btn-primary mt-1">Entrar</SubmitButton>
         <Link href="/recuperar" className="text-center text-[15px] font-semibold text-blue">
           He olvidado mi contraseña
         </Link>

@@ -5,6 +5,7 @@ import { colorFor, getContext } from "@/lib/club";
 import { ageOn } from "@/lib/dates";
 import { signOut } from "../../(auth)/actions";
 import { addMember, createInvite, saveConsents } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Mi familia" };
 
@@ -87,7 +88,7 @@ export default async function FamiliaPage({ searchParams }: PageProps<"/familia"
                           Último cambio: {new Date(lastChange(p.id)!).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid" })}
                         </p>
                       ) : null}
-                      <button className="btn btn-outline" type="submit">Guardar autorizaciones</button>
+                      <SubmitButton className="btn btn-outline">Guardar autorizaciones</SubmitButton>
                     </form>
                   )}
                 </details>
@@ -128,7 +129,7 @@ export default async function FamiliaPage({ searchParams }: PageProps<"/familia"
                   <input type="checkbox" name="privacy" required className="mt-0.5 size-5 flex-none accent-blue" />
                   <span>Como su padre, madre o tutor/a, acepto la política de privacidad en su nombre.</span>
                 </label>
-                <button className="btn btn-primary" type="submit">Añadir</button>
+                <SubmitButton className="btn btn-primary">Añadir</SubmitButton>
               </form>
             </details>
 
@@ -150,7 +151,7 @@ export default async function FamiliaPage({ searchParams }: PageProps<"/familia"
               ) : (
                 <form action={createInvite}>
                   <p className="mb-3 text-sm text-muted">Puede tener su propia cuenta y ver e inscribir a los mismos hijos.</p>
-                  <button className="btn btn-outline w-full" type="submit">Crear código de invitación</button>
+                  <SubmitButton className="btn btn-outline w-full">Crear código de invitación</SubmitButton>
                 </form>
               )}
             </section>
@@ -158,7 +159,7 @@ export default async function FamiliaPage({ searchParams }: PageProps<"/familia"
         ) : null}
 
         <form action={signOut}>
-          <button className="btn w-full text-muted" type="submit">Cerrar sesión</button>
+          <SubmitButton className="btn w-full text-muted">Cerrar sesión</SubmitButton>
         </form>
       </PageBody>
     </>

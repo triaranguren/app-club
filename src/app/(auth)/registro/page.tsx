@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AuthShell, Notice } from "@/components/Brand";
 import { signUp } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Crear cuenta" };
 
@@ -35,7 +36,7 @@ export default async function RegistroPage({ searchParams }: PageProps<"/registr
           Repite la contraseña
           <input className="input" type="password" name="password2" autoComplete="new-password" minLength={8} required />
         </label>
-        <button className="btn btn-primary mt-1" type="submit">Crear cuenta</button>
+        <SubmitButton className="btn btn-primary mt-1">Crear cuenta</SubmitButton>
       </form>
       <div className="mt-5 border-t border-line-soft pt-5 text-center text-[15px] text-muted">
         ¿Ya tienes cuenta?{" "}

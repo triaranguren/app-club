@@ -61,28 +61,83 @@ body {
   color: var(--color-navy);
 }
 .btn {
-  min-height: 48px;
-  border-radius: 12px;
-  padding: 0 18px;
+  min-height: 50px;
+  border-radius: 14px;
+  padding: 0 20px;
   font-weight: 700;
   font-size: 16px;
+  letter-spacing: 0.1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 120ms ease, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.btn:disabled {
+  cursor: default;
+  opacity: 0.75;
 }
 .btn-primary {
-  background: var(--color-blue);
+  background: linear-gradient(180deg, #2A5BE0 0%, var(--color-blue) 100%);
   color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 4px 12px -4px rgba(31, 79, 209, 0.55);
 }
 .btn-primary:hover {
-  background: var(--color-blue-dark);
+  background: linear-gradient(180deg, var(--color-blue) 0%, var(--color-blue-dark) 100%);
+}
+.btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 4px -1px rgba(31, 79, 209, 0.5);
 }
 .btn-outline {
   background: #fff;
   color: var(--color-blue);
-  border: 1.5px solid var(--color-blue);
+  border: 1.5px solid #C5D2F5;
+  box-shadow: 0 1px 2px rgba(20, 32, 74, 0.06);
+}
+.btn-outline:hover {
+  border-color: var(--color-blue);
+}
+.btn-outline:active:not(:disabled) {
+  background: var(--color-blue-light);
+}
+/* Circulito de "guardando" dentro de los botones */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Bloques grises que laten mientras se carga una pantalla */
+.skeleton, .skeleton-dark {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.skeleton { background: #E6EAF2; }
+.skeleton-dark { background: rgba(255, 255, 255, 0.16); }
+@keyframes pulse { 50% { opacity: 0.5; } }
+/* Cada pantalla entra con un fundido suave */
+main {
+  animation: enter 180ms ease-out;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+/* Tarjetas que son enlaces: se hunden un poco al tocarlas */
+a.card {
+  transition: transform 120ms ease, box-shadow 150ms ease;
+}
+a.card:active {
+  transform: scale(0.98);
 }
 .card {
   background: #fff;

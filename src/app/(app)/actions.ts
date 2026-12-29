@@ -90,7 +90,6 @@ export async function toggleRegistration(formData: FormData) {
   if (error) go("/eventos", "error", "No se ha podido guardar. Puede que la inscripción esté cerrada.");
   revalidatePath("/eventos");
   revalidatePath("/");
-  redirect("/eventos");
 }
 
 // ---------- Junta ----------

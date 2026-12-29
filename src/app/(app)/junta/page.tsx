@@ -4,6 +4,7 @@ import { PageBody, PageHeader } from "@/components/Page";
 import { getContext } from "@/lib/club";
 import { addDays, mondayOf, todayISO } from "@/lib/dates";
 import { createEvent, generateSessions, sendNotice } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Junta" };
 
@@ -64,7 +65,7 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
             </label>
             <label className="label">Título<input className="input" name="title" required maxLength={80} /></label>
             <label className="label">Mensaje<textarea className="input min-h-24" name="body" required rows={3} /></label>
-            <button className="btn btn-primary" type="submit">Enviar aviso</button>
+            <SubmitButton className="btn btn-primary">Enviar aviso</SubmitButton>
           </form>
         </section>
 
@@ -100,7 +101,7 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
               <input type="checkbox" name="registration_open" className="size-5 accent-blue" defaultChecked /> Abrir inscripción (eventos del club)
             </label>
             <label className="label">Cierre de inscripción<input className="input" name="closes" type="date" /></label>
-            <button className="btn btn-primary" type="submit">Crear</button>
+            <SubmitButton className="btn btn-primary">Crear</SubmitButton>
           </form>
         </section>
 
@@ -114,7 +115,7 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
               <label className="label">Desde<input className="input" name="from" type="date" defaultValue={nextMonday} required /></label>
               <label className="label">Hasta<input className="input" name="to" type="date" defaultValue={addDays(nextMonday, 27)} required /></label>
             </div>
-            <button className="btn btn-outline" type="submit">Generar entrenos</button>
+            <SubmitButton className="btn btn-outline">Generar entrenos</SubmitButton>
           </form>
         </section>
       </PageBody>

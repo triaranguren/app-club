@@ -4,6 +4,7 @@ import { AuthShell, Notice } from "@/components/Brand";
 import { ConsentFields } from "@/components/ConsentFields";
 import { getContext } from "@/lib/club";
 import { createFamily, joinFamily } from "./actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Bienvenida" };
 
@@ -52,7 +53,7 @@ export default async function BienvenidaPage({ searchParams }: PageProps<"/bienv
           </div>
           <label className="label">Teléfono<input className="input" name="phone" type="tel" autoComplete="tel" /></label>
           <PrivacyCheck />
-          <button className="btn btn-primary" type="submit">Unirme a la familia</button>
+          <SubmitButton className="btn btn-primary">Unirme a la familia</SubmitButton>
         </form>
       ) : (
         <form action={createFamily} className="flex flex-col gap-4">
@@ -75,7 +76,7 @@ export default async function BienvenidaPage({ searchParams }: PageProps<"/bienv
           </fieldset>
           <ConsentFields />
           <PrivacyCheck />
-          <button className="btn btn-primary" type="submit">Continuar</button>
+          <SubmitButton className="btn btn-primary">Continuar</SubmitButton>
           <p className="text-center text-[13px] text-muted">En el siguiente paso podrás añadir a tus hijos.</p>
         </form>
       )}

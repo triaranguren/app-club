@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AuthShell, Notice } from "@/components/Brand";
 import { requestReset } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Recuperar contraseña" };
 
@@ -20,7 +21,7 @@ export default async function RecuperarPage({ searchParams }: PageProps<"/recupe
             Email
             <input className="input" type="email" name="email" autoComplete="email" required />
           </label>
-          <button className="btn btn-primary" type="submit">Enviar enlace</button>
+          <SubmitButton className="btn btn-primary">Enviar enlace</SubmitButton>
           <Link href="/entrar" className="text-center text-[15px] font-semibold text-blue">Volver</Link>
         </form>
       )}
