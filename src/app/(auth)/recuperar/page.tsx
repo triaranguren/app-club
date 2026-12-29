@@ -5,7 +5,7 @@ import { requestReset } from "../actions";
 export const metadata = { title: "Recuperar contraseña" };
 
 export default async function RecuperarPage({ searchParams }: PageProps<"/recuperar">) {
-  const { ok } = await searchParams;
+  const { ok, error } = await searchParams;
   return (
     <AuthShell title="Recuperar contraseña" subtitle="Te mandamos un enlace para crear una nueva">
       {ok ? (
@@ -15,6 +15,7 @@ export default async function RecuperarPage({ searchParams }: PageProps<"/recupe
         </div>
       ) : (
         <form action={requestReset} className="flex flex-col gap-4">
+          {typeof error === "string" ? <Notice tone="error">{error}</Notice> : null}
           <label className="label">
             Email
             <input className="input" type="email" name="email" autoComplete="email" required />

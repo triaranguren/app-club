@@ -5,11 +5,12 @@ import { signIn } from "../actions";
 export const metadata = { title: "Entrar" };
 
 export default async function EntrarPage({ searchParams }: PageProps<"/entrar">) {
-  const { error } = await searchParams;
+  const { error, ok } = await searchParams;
   return (
     <AuthShell title="Hola de nuevo" subtitle="Entra con tu email y contraseña">
       <form action={signIn} className="flex flex-col gap-4">
         {typeof error === "string" ? <Notice tone="error">{error}</Notice> : null}
+        {typeof ok === "string" ? <Notice tone="ok">{ok}</Notice> : null}
         <label className="label">
           Email
           <input className="input" type="email" name="email" autoComplete="email" required />

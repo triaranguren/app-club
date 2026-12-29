@@ -14,8 +14,13 @@ export async function GET(request: NextRequest) {
   const type = url.searchParams.get("type") as EmailOtpType | null;
 
   let ok = false;
+  let confirmedElsewhere = false;
   if (code) {
     ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
+    // Si llega un "code", Supabase ya ha confirmado el email. Si no se puede abrir
+    // la sesión es porque el enlace se ha abierto en otro navegador o móvil:
+    // el email está confirmado igualmente, solo hay que entrar con la contraseña.
+    confirmedElsewhere = !ok;
   } else if (tokenHash && type) {
     ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
   }
@@ -24,6 +29,12 @@ export async function GET(request: NextRequest) {
   dest.search = "";
   if (ok) {
     dest.pathname = safeNext;
+  } else if (confirmedElsewhere && safeNext.startsWith("/auth/nueva-contrasena")) {
+    dest.pathname = "/recuperar";
+    dest.searchParams.set("error", "Abre el enlace en el mismo navegador o móvil donde pediste cambiar la contraseña.");
+  } else if (confirmedElsewhere) {
+    dest.pathname = "/entrar";
+    dest.searchParams.set("ok", "Tu email está confirmado. Entra con tu email y tu contraseña.");
   } else {
     dest.pathname = "/entrar";
     dest.searchParams.set("error", "El enlace no es válido o ha caducado. Pide uno nuevo.");
