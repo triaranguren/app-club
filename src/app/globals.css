@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #14204A;
+  --color-navy-soft: #24305A;
+  --color-blue: #1F4FD1;
+  --color-blue-dark: #1A3FA8;
+  --color-blue-light: #E3EAFC;
+  --color-sky: #AFC1F5;
+  --color-mist: #C9D4F2;
+  --color-bg: #F3F5F9;
+  --color-line: #E1E6EF;
+  --color-line-soft: #EEF1F6;
+  --color-muted: #5B6478;
+  --color-faint: #8A93A6;
+  --color-red: #C8222B;
+  --color-red-dark: #A11B23;
+  --color-red-light: #FDECEC;
+  --color-green: #1D7A46;
+  --color-green-dark: #145C34;
+  --color-green-light: #E2F5EA;
+  --color-orange-dark: #8A4A08;
+  --color-orange-light: #FDEBD3;
+  --color-teal-dark: #0F5E57;
+  --color-teal-light: #DDF1EF;
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-navy);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-barlow), system-ui, sans-serif;
+}
+
+/* Campos de formulario coherentes en todo el club */
+.input {
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid #D5DAE5;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 16px;
+  background: #fff;
+  color: var(--color-navy);
+}
+.input:focus {
+  outline: 3px solid #AFC1F5;
+  border-color: var(--color-blue);
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.btn {
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-blue);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-blue-dark);
+}
+.btn-outline {
+  background: #fff;
+  color: var(--color-blue);
+  border: 1.5px solid var(--color-blue);
+}
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 32, 74, 0.06);
+}
+.section-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+:focus-visible {
+  outline: 3px solid #AFC1F5;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
