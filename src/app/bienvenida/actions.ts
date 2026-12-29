@@ -29,7 +29,7 @@ export async function createFamily(formData: FormData) {
 
   const consents = [
     { person_id: personId, kind: "privacidad", granted: true },
-    ...IMAGE_KINDS.map((k) => ({ person_id: personId, kind: k, granted: formData.get(k) === "on" })),
+    ...IMAGE_KINDS.map((k) => ({ person_id: personId, kind: k, granted: formData.get("imagen") === "on" })),
   ];
   const { data: claims } = await supabase.auth.getClaims();
   await supabase.from("consents").insert(consents.map((c) => ({ ...c, given_by: claims?.claims?.sub })));

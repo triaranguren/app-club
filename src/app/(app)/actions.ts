@@ -44,7 +44,7 @@ export async function addMember(formData: FormData) {
 
   await supabase.from("consents").insert([
     { person_id: person!.id, kind: "privacidad", granted: true, given_by: userId },
-    ...IMAGE_KINDS.map((k) => ({ person_id: person!.id, kind: k, granted: formData.get(k) === "on", given_by: userId })),
+    ...IMAGE_KINDS.map((k) => ({ person_id: person!.id, kind: k, granted: formData.get("imagen") === "on", given_by: userId })),
   ]);
   revalidatePath("/", "layout");
   go("/familia", "ok", `${first} ya está en tu familia.`);
@@ -55,7 +55,7 @@ export async function saveConsents(formData: FormData) {
   const personId = String(formData.get("person_id"));
   const { data: current } = await supabase.from("current_consents").select("kind, granted").eq("person_id", personId);
   const now = Object.fromEntries((current ?? []).map((c) => [c.kind, c.granted]));
-  const changes = IMAGE_KINDS.map((k) => ({ kind: k, granted: formData.get(k) === "on" })).filter(
+  const changes = IMAGE_KINDS.map((k) => ({ kind: k, granted: formData.get("imagen") === "on" })).filter(
     (c) => now[c.kind] !== c.granted,
   );
   if (changes.length) {

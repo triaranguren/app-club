@@ -1,5 +1,5 @@
 import { Notice } from "@/components/Brand";
-import { ConsentFields, IMAGE_CHANNELS } from "@/components/ConsentFields";
+import { ConsentFields, imageGranted } from "@/components/ConsentFields";
 import { PageBody, PageHeader } from "@/components/Page";
 import { colorFor, getContext } from "@/lib/club";
 import { ageOn } from "@/lib/dates";
@@ -70,14 +70,10 @@ export default async function FamiliaPage({ searchParams }: PageProps<"/familia"
                 <details className="border-t border-line-soft">
                   <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-semibold text-blue">
                     Uso de imagen
-                    <span className="flex gap-1.5">
-                      {IMAGE_CHANNELS.map((ch) => (
-                        <span
-                          key={ch.kind}
-                          title={ch.label}
-                          className={`size-2.5 rounded-full ${consentOf(p.id)[ch.kind] ? "bg-green" : "border-2 border-red bg-white"}`}
-                        />
-                      ))}
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${imageGranted(consentOf(p.id)) ? "bg-green-light text-green" : "bg-red-light text-red"}`}
+                    >
+                      {imageGranted(consentOf(p.id)) ? "Autorizado" : "No autorizado"}
                     </span>
                   </summary>
                   {minorOwnAccount ? (
