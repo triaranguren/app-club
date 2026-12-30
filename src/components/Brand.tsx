@@ -1,13 +1,9 @@
-export function ClubBadge({ size = 40 }: { size?: number }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex flex-none items-center justify-center rounded-full bg-white font-display font-bold text-brand"
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
-    >
-      TRI
-    </div>
-  );
+import Image from "next/image";
+import logo from "@/assets/logo-club.png";
+
+// Logo del club en blanco, para fondos azules. Para cambiarlo basta con sustituir src/assets/logo-club.png
+export function ClubLogo() {
+  return <Image src={logo} alt="" unoptimized priority className="h-[58px] w-auto flex-none" />;
 }
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
@@ -15,7 +11,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
     <div className="min-h-dvh bg-bg">
       <header className="bg-brand px-6 pb-10 pt-[max(2.5rem,env(safe-area-inset-top))] text-white">
         <div className="mx-auto flex max-w-md items-center gap-3">
-          <ClubBadge />
+          <ClubLogo />
           <span className="text-xs font-semibold uppercase tracking-[1.5px] text-sky">Triatlón Valle de Aranguren</span>
         </div>
         <div className="mx-auto mt-6 max-w-md">

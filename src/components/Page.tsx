@@ -1,4 +1,4 @@
-import { ClubBadge } from "./Brand";
+import { ClubLogo } from "./Brand";
 
 export function PageHeader({
   title, subtitle, kicker, action, children,
@@ -8,7 +8,7 @@ export function PageHeader({
       <div className="mx-auto max-w-md">
         {kicker ? (
           <div className="mb-3 flex items-center gap-2.5">
-            <ClubBadge />
+            <ClubLogo />
             <span className="text-xs font-semibold uppercase tracking-[1.5px] text-sky">Triatlón Valle de Aranguren</span>
           </div>
         ) : null}
