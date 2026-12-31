@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Notice } from "@/components/Brand";
+import { ChevronRight } from "@/components/Icons";
 import { PageBody, PageHeader } from "@/components/Page";
 import { getContext } from "@/lib/club";
 import { addDays, mondayOf, todayISO } from "@/lib/dates";
@@ -9,19 +11,23 @@ import { SubmitButton } from "@/components/SubmitButton";
 export const metadata = { title: "Junta" };
 
 export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
-  const { supabase, isBoard, isPresident, groups } = await getContext();
+  const { supabase, isBoard, isPresident, groups, userId } = await getContext();
   if (!isBoard) redirect("/");
   const sp = await searchParams;
 
-  const [{ count: athletes }, { count: families }, { data: people }, { data: consents }] = await Promise.all([
+  const [{ count: athletes }, { count: families }, { data: people }, { data: consents }, { data: perms }] = await Promise.all([
     supabase.from("people").select("id", { count: "exact", head: true }).eq("is_athlete", true),
     supabase.from("families").select("id", { count: "exact", head: true }),
     supabase.from("people").select("id, group_id").eq("is_athlete", true),
     supabase.from("current_consents").select("person_id, kind, granted").eq("kind", "imagen_redes"),
+    supabase.from("board_permissions").select("permission").eq("user_id", userId),
   ]);
   const withRedes = new Set((consents ?? []).filter((c) => c.granted).map((c) => c.person_id));
   const sinRedes = (people ?? []).filter((p) => !withRedes.has(p.id)).length;
   const escuela = (people ?? []).filter((p) => groups.find((g) => g.id === p.group_id)?.section === "escuela").length;
+
+  // Cada miembro de la junta ve solo lo que presidencia le ha permitido hacer
+  const can = (p: string) => isPresident || (perms ?? []).some((x) => x.permission === p);
 
   const nextMonday = addDays(mondayOf(todayISO()), 7);
 
@@ -50,7 +56,19 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
           </p>
         ) : null}
 
-        <section className="flex flex-col gap-2.5">
+        {isPresident ? (
+          <Link href="/junta/equipo" className="card flex min-h-14 items-center justify-between gap-3 px-4 py-3">
+            <span>
+              <span className="block text-[15px] font-bold">Entrenadores y junta</span>
+              <span className="block text-[13px] text-muted">Nombrar a gente y elegir qué puede hacer</span>
+            </span>
+            <span className="flex-none text-blue"><ChevronRight /></span>
+          </Link>
+        ) : !perms?.length ? (
+          <Notice tone="info">Puedes ver los datos del club. Para enviar avisos o crear eventos, pide permiso a presidencia.</Notice>
+        ) : null}
+
+        {can("avisos") ? <section className="flex flex-col gap-2.5">
           <h2 className="section-title">Enviar aviso</h2>
           <form action={sendNotice} className="card flex flex-col gap-3 p-4">
             <label className="label">
@@ -67,9 +85,9 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
             <label className="label">Mensaje<textarea className="input min-h-24" name="body" required rows={3} /></label>
             <SubmitButton className="btn btn-primary">Enviar aviso</SubmitButton>
           </form>
-        </section>
+        </section> : null}
 
-        <section className="flex flex-col gap-2.5">
+        {can("eventos") ? <section className="flex flex-col gap-2.5">
           <h2 className="section-title">Crear evento o carrera</h2>
           <form action={createEvent} className="card flex flex-col gap-3 p-4">
             <label className="label">
@@ -103,9 +121,9 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
             <label className="label">Cierre de inscripción<input className="input" name="closes" type="date" /></label>
             <SubmitButton className="btn btn-primary">Crear</SubmitButton>
           </form>
-        </section>
+        </section> : null}
 
-        <section className="flex flex-col gap-2.5">
+        {can("entrenos") ? <section className="flex flex-col gap-2.5">
           <h2 className="section-title">Entrenos</h2>
           <form action={generateSessions} className="card flex flex-col gap-3 p-4">
             <p className="text-sm text-muted">
@@ -117,7 +135,7 @@ export default async function JuntaPage({ searchParams }: PageProps<"/junta">) {
             </div>
             <SubmitButton className="btn btn-outline">Generar entrenos</SubmitButton>
           </form>
-        </section>
+        </section> : null}
       </PageBody>
     </>
   );
